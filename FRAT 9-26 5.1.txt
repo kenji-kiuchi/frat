@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Flight Risk Assessment Checklist v5.1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      color: #111;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      max-width: 890px;
+      width: 100%;
+      background: #fff;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .section {
+      background: #eee;
+      padding: 6px;
+      margin: 10px 0 5px;
+      border-radius: 4px;
+      font-size: 15px;
+    }
+    .info-box {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+    .info-input,
+    input[type="date"],
+    select.info-input {
+      font-size: 14px;
+      font-weight: bold;
+      color: #000;
+      border: 1px solid #666;
+      padding: 4px 6px;
+      border-radius: 4px;
+      background: #fff;
+    }
+    .info-box label {
+      display: inline-block;
+      margin: 6px 10px 6px 0;
+    }
+    .two-col {
+      display: flex;
+      gap: 20px;
+    }
+    .col {
+      flex: 1;
+      min-width: 0;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 15px;
+      font-size: 12px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 4px 6px;
+      text-align: left;
+    }
+    th {
+      background: #ddd;
+    }
+    tr.highlight {
+      background: #fff8c6;
+      font-weight: bold;
+    }
+    #totalScoreBox {
+      text-align: center;
+      margin: 15px 0;
+    }
+    #totalScore {
+      font-size: 20px;
+      font-weight: bold;
+      padding: 10px 20px;
+      border: 2px solid #333;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    #exportBtn {
+      display: block;
+      margin: 10px auto;
+      padding: 8px 16px;
+      font-size: 14px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #exportBtn:hover {
+      background-color: #0056b3;
+    }
+    #resetBtn {
+      display: block;
+      margin: 10px auto;
+      padding: 8px 16px;
+      font-size: 14px;
+      background-color: #dc3545;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #resetBtn:hover {
+      background-color: #a71d2a;
+    }
+    #pilotNotes {
+      width: 100%;
+      min-height: 80px;
+      resize: vertical;
+      padding: 8px;
+      font-size: 13px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    #approvedByContainer {
+      display: none;
+      margin-top: 10px;
+    }
+    /* Force uppercase for Departure, Arrival, and Other Aircraft visually */
+    #departure,
+    #destination,
+    #otherAircraftInput {
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Flight Risk Assessment Checklist v5.1</h1>
+
+    <!-- Flight & Pilot Information -->
+    <h2 class="section">Flight & Pilot Information</h2>
+    <div class="info-box two-col">
+      <div class="col">
+        <div><label>Date:<input type="date" class="info-input" id="flightDate"></label></div>
+        <div>
+          <label>Aircraft:
+            <select class="info-input" id="aircraftType" onchange="toggleOtherAircraft()">
+              <option value="">-- Select Aircraft --</option>
+              <option value="N107GL">N107GL</option>
+              <option value="N930MC">N930MC</option>
+              <option value="N364GL">N364GL</option>
+              <option value="N65557">N65557</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+        </div>
+        <div id="otherAircraftContainer" style="display:none; margin-top:8px;">
+          <label>Other Aircraft:
+            <input type="text" class="info-input" id="otherAircraftInput" placeholder="Enter aircraft or tail number...">
+          </label>
+        </div>
+        <div><label>Departure Airport:<input type="text" class="info-input" id="departure"></label></div>
+      </div>
+      <div class="col">
+        <div>
+          <label>Pilot in Command:
+            <select class="info-input" id="pic">
+              <option value="">-- Select PIC --</option>
+              <option value="Tentative">Tentative</option>
+              <option value="Mark Jamieson">Mark Jamieson</option>
+              <option value="Daniel Wynja">Daniel Wynja</option>
+              <option value="Tom Whitaker">Tom Whitaker</option>
+              <option value="Dave Lashbrooke">Dave Lashbrooke</option>
+              <option value="Sam Heiter">Sam Heiter</option>
+              <option value="Kenji Kiuchi">Kenji Kiuchi</option>
+              <option value="Noah Beckner">Noah Beckner</option>
+            </select>
+          </label>
+        </div>
+        <div>
+          <label>Second in Command:
+            <select class="info-input" id="fo">
+              <option value="">-- None --</option>          
+              <option value="Tentative">Tentative</option>
+              <option value="Mark Jamieson">Mark Jamieson</option>
+              <option value="Daniel Wynja">Daniel Wynja</option>
+              <option value="Tom Whitaker">Tom Whitaker</option>
+              <option value="Dave Lashbrooke">Dave Lashbrooke</option>
+              <option value="Sam Heiter">Sam Heiter</option>
+              <option value="Kenji Kiuchi">Kenji Kiuchi</option>
+              <option value="Noah Beckner">Noah Beckner</option>
+            </select>
+          </label>
+        </div>
+        <div><label>Arrival Airport:<input type="text" class="info-input" id="destination"></label></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="col">
+        <!-- Section 1 -->
+        <h2 class="section">Pilot Qualifications and Experiences</h2>
+        <table id="section1">
+          <tr><th>#</th><th>Item</th><th class="score">Points</th><th>Check</th></tr>
+          <tr><td>1</td><td>CAPTAIN WITH LESS THAN 200 HOURS IN TYPE</td><td class="score">5</td><td><input type="checkbox" data-points="5"></td></tr>
+          <tr><td>2</td><td>FIRST OFFICER WITH LESS THAN 200 HOURS IN TYPE</td><td class="score">5</td><td><input type="checkbox" data-points="5"></td></tr>
+          <tr><td>3</td><td>SINGLE PILOT FLIGHT</td><td class="score">5</td><td><input type="checkbox" data-points="5"></td></tr>
+          <tr><td>4</td><td>DUTY DAY GREATER THAN 12 HOURS</td><td class="score">4</td><td><input type="checkbox" data-points="4"></td></tr>
+          <tr><td>5</td><td>FLIGHT TIME (GREATER THAN 8 HOURS IN THE DUTY DAY)</td><td class="score">4</td><td><input type="checkbox" data-points="4"></td></tr>
+          <tr><td>6</td><td>CREW REST (LESS THAN 10 HOURS PRIOR TO THE DUTY DAY)</td><td class="score">5</td><td><input type="checkbox" data-points="5"></td></tr>
+        </table>
+
+        <!-- Section 2 -->
+        <h2 class="section">Operating Environment</h2>
+        <table id="section2">
+          <tr><th>#</th><th>Item</th><th class="score">Points</th><th>Check</th></tr>
+          <tr><td>7</td><td>VOR/GPS/LOC/ADF (BEST APPROACH AVAILABLE W/O VERTICAL GUIDANCE)</td><td class="score">3</td><td><input type="checkbox" data-points="3"></td></tr>
+          <tr><td>8</td><td>CIRCLING APPROACH (BEST AVAILABLE APPROACH)</td><td class="score">4</td><td><input type="checkbox" data-points="4"></td></tr>
+          <tr><td>9</td><td>NO PUBLISHED APPROACHES</td><td class="score">4</td><td><input type="checkbox" data-points="4"></td></tr>
+          <tr><td>10</td><td>MOUNTAINOUS AIRPORT - MOUNTAINOUS AIRPORT</td><td class="score">5</td><td><input type="checkbox" data-points="5"></td></tr>
+          <tr><td>11</td><td>CONTROL TOWER NOT OPERATIONAL AT ETA OR ETD</td><td class="score">3</td><td><input type="checkbox" data-points="3"></td></tr>
+          <tr><td>12</td><td>UNCONTROLLED AIRPORT</td><td class="score">5</td><td><input type="checkbox" data-points="5"></td></tr>
+          <tr><td>13</td><td>ALTERNATE AIRPORT NOT SELECTED</td><td class="score">4</td><td><input type="checkbox" data-points="4"></td></tr>
+          <tr><td>14</td><td>ELEVATION OF PRIMARY AIRPORT GREATER THAN 5000 FT. MSL</td><td class="score">3</td><td><input type="checkbox" data-points="3"></td></tr>
+          <tr><td>15</td><td>WET RUNWAY</td><td class="score">3</td><td><input type="checkbox" data-points="3"></td></tr>
+          <tr><td>16</td><td>CONTAMINATED RUNWAY</td><td class="score">3</td><td><input type="checkbox" data-points="3"></td></tr>
+          <tr><td>17</td><td>WINTER OPERATION / AIRPORT CONDITIONS</td><td class="score">3</td><td><input type="checkbox" data-points="3"></td></tr>
+          <tr><td>18</td><td>TWILIGHT OPERATION</td><td class="score">2</td><td><input type="checkbox" data-points="2"></td></tr>
+          <tr><td>19</td><td>NIGHT OPERATION</td><td class="score">5</td><td><input type="checkbox" data-points="5"></td></tr>
+          <tr><td>20</td><td>STOPPING DISTANCE GREATER THAN 80 OF AVAILABLE RUNWAY</td><td class="score">5</td><td><input type="checkbox" data-points="5"></td></tr>
+          <tr><td>21</td><td>REPOSITIONING FLIGHT (NO PASSENGERS OR CARGO)</td><td class="score">2</td><td><input type="checkbox" data-points="2"></td></tr>
+          <tr><td>22</td><td>POP UP TRIP (LESS THAN 4 HOURS CREW NOTICE)</td><td class="score">2</td><td><input type="checkbox" data-points="2"></td></tr>
+        </table>
+
+        <!-- Pilot Notes -->
+        <h2 class="section">Pilot Notes</h2>
+        <div class="info-box">
+          <textarea id="pilotNotes" placeholder="Enter notes here..."></textarea>
+          <div id="approvedByContainer">
+            <label>Approved By:
+              <select class="info-input" id="approvedBy">
+                <option value="">-- Select Approver --</option>
+                <option value="Tentative">Tentative</option>
+                <option value="Mark Jamieson">Mark Jamieson</option>
+                <option value="Daniel Wynja">Daniel Wynja</option>
+                <option value="Tom Whitaker">Tom Whitaker</option>
+                <option value="Dave Lashbrooke">Dave Lashbrooke</option>
+                <option value="Sam Heiter">Sam Heiter</option>
+                <option value="Kenji Kiuchi">Kenji Kiuchi</option>
+                <option value="Noah Beckner">Noah Beckner</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <!-- Section 2 (cont.) -->
+        <h2 class="section">Operating Environment (cont.)</h2>
+        <table id="section2b">
+          <tr><th>#</th><th>Item</th><th class="score">Points</th><th>Check</th></tr>
+          <tr><td>23</td><td>INTERNATIONAL OPERATION</td><td class="score">2</td><td><input type="checkbox" data-points="2"></td></tr>
+          <tr><td>24</td><td>NO WEATHER REPORTING AT DESTINATION</td><td class="score">5</td><td><input type="checkbox" data-points="5"></td></tr>
+          <tr><td>25</td><td>THUNDERSTORMS AT DEPARTURE AND/OR DESTINATION</td><td class="score">4</td><td><input type="checkbox" data-points="4"></td></tr>
+          <tr><td>26</td><td>SEVERE TURBULENCE</td><td class="score">5</td><td><input type="checkbox" data-points="5"></td></tr>
+          <tr><td>27</td><td>CEILING & VISIBILITY AT DESTINATION LESS THAN 500 FT. / 2 SM</td><td class="score">3</td><td><input type="checkbox" data-points="3"></td></tr>
+          <tr><td>28</td><td>HEAVY RAIN AT DEPARTURE AND/OR DESTINATION</td><td class="score">5</td><td><input type="checkbox" data-points="5"></td></tr>
+          <tr><td>29</td><td>FROZEN PRECIPITATION AT DEPARTURE AND/OR DESTINATION</td><td class="score">3</td><td><input type="checkbox" data-points="3"></td></tr>
+          <tr><td>30</td><td>ICING (MODERATE-SEVERE)</td><td class="score">5</td><td><input type="checkbox" data-points="5"></td></tr>
+          <tr><td>31</td><td>SURFACE WINDS GREATER THAN 30 KNOTS</td><td class="score">4</td><td><input type="checkbox" data-points="4"></td></tr>
+          <tr><td>32</td><td>CROSSWINDS GREATER THAN 15 KNOTS</td><td class="score">4</td><td><input type="checkbox" data-points="4"></td></tr>
+          <tr><td>33</td><td>RUNWAY BRAKING ACTION LESS THAN GOOD</td><td class="score">5</td><td><input type="checkbox" data-points="5"></td></tr>
+        </table>
+
+        <!-- Section 3 -->
+        <h2 class="section">Equipment</h2>
+        <table id="section3">
+          <tr><th>#</th><th>Item</th><th class="score">Points</th><th>Check</th></tr>
+          <tr><td>34</td><td>SPECIAL FLIGHT PERMIT OPERATION (FERRY PERMIT)</td><td class="score">3</td><td><input type="checkbox" data-points="3"></td></tr>
+          <tr><td>35</td><td>MEL / CDL ITEMS (ITEMS RELATED TO SAFETY OF FLIGHT)</td><td class="score">2</td><td><input type="checkbox" data-points="2"></td></tr>
+          <tr><td>36</td><td>SPECIAL FLIGHT LIMITATIONS BASED ON AFM EQUIPMENT LIMITATIONS</td><td class="score">2</td><td><input type="checkbox" data-points="2"></td></tr>
+        </table>
+
+        <!-- Section 4 -->
+        <h2 class="section">User Defined</h2>
+        <table id="section4">
+          <tr><th>#</th><th>Item</th><th class="score">Points</th><th>Check</th></tr>
+          <tr><td>37</td><td>ONE RUNWAY AIRPORT (ARRIVAL)</td><td class="score">3</td><td><input type="checkbox" data-points="3"></td></tr>
+          <tr><td>38</td><td>CAPTAIN WITH LESS THAN 15 LANDINGS LAST 90 DAYS</td><td class="score">3</td><td><input type="checkbox" data-points="3"></td></tr>
+          <tr><td>39</td><td>FIRST OFFICER LESS THAN 15 LANDINGS LAST 90 DAYS</td><td class="score">3</td><td><input type="checkbox" data-points="3"></td></tr>
+          <tr><td>40</td><td>MAINTENANCE TEST FLIGHT</td><td class="score">2</td><td><input type="checkbox" data-points="2"></td></tr>
+          <tr><td>41</td><td>CLASS B AIRSPACE WITHIN DEST / DEP AIRPORT</td><td class="score">1</td><td><input type="checkbox" data-points="1"></td></tr>
+          <tr><td>42</td><td>SPEED RESTRICTION ON SID</td><td class="score">1</td><td><input type="checkbox" data-points="1"></td></tr>
+          <tr><td>43</td><td>UNFAMILIAR AIRPORT</td><td class="score">1</td><td><input type="checkbox" data-points="1"></td></tr>
+          <tr><td>44</td><td>NIGHT ASEL</td><td class="score">3</td><td><input type="checkbox" data-points="3"></td></tr>
+          <tr><td>45</td><td>NOISE SENSITIVE AIRPORT</td><td class="score">1</td><td><input type="checkbox" data-points="1"></td></tr>
+        </table>
+
+        <!-- Total Score -->
+        <div id="totalScoreBox">
+          <div id="totalScore">0</div>
+        </div>
+
+        <!-- Buttons -->
+        <button id="exportBtn">Export to PDF</button>
+        <button id="resetBtn">Reset Form</button>
+      </div>
+    </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    function toggleOtherAircraft() {
+      const select = document.getElementById("aircraftType");
+      const otherBox = document.getElementById("otherAircraftContainer");
+      otherBox.style.display = select.value === "Other" ? "block" : "none";
+    }
+
+    const checkboxes = document.querySelectorAll("input[type=checkbox][data-points]");
+    checkboxes.forEach(cb => {
+      cb.addEventListener("change", () => {
+        const row = cb.closest("tr");
+        row.classList.toggle("highlight", cb.checked);
+        updateScore();
+        saveForm();
+      });
+    });
+
+    function updateScore() {
+      let total = 0;
+      checkboxes.forEach(cb => {
+        if (cb.checked) total += parseInt(cb.dataset.points);
+      });
+      const scoreEl = document.getElementById("totalScore");
+      scoreEl.textContent = total;
+
+      if (total < 20) scoreEl.style.color = "green";
+      else if (total < 25) scoreEl.style.color = "orange";
+      else scoreEl.style.color = "red";
+
+      document.getElementById("approvedByContainer").style.display = total >= 25 ? "block" : "none";
+    }
+
+    function saveForm() {
+      const formData = {
+        flightDate: document.getElementById("flightDate").value,
+        aircraftType: document.getElementById("aircraftType").value,
+        otherAircraft: document.getElementById("otherAircraftInput").value,
+        departure: document.getElementById("departure").value,
+        destination: document.getElementById("destination").value,
+        pic: document.getElementById("pic").value,
+        fo: document.getElementById("fo").value,
+        pilotNotes: document.getElementById("pilotNotes")?.value || "",
+        approvedBy: document.getElementById("approvedBy")?.value || "",
+        checkboxes: Array.from(checkboxes).map(cb => cb.checked)
+      };
+      localStorage.setItem("fratFormData", JSON.stringify(formData));
+    }
+
+    function loadForm() {
+      const saved = localStorage.getItem("fratFormData");
+      if (!saved) return;
+      const formData = JSON.parse(saved);
+      document.getElementById("flightDate").value = formData.flightDate || "";
+      document.getElementById("aircraftType").value = formData.aircraftType || "";
+      document.getElementById("otherAircraftInput").value = formData.otherAircraft || "";
+      toggleOtherAircraft();
+      document.getElementById("departure").value = formData.departure || "";
+      document.getElementById("destination").value = formData.destination || "";
+      document.getElementById("pic").value = formData.pic || "";
+      document.getElementById("fo").value = formData.fo || "";
+      if (document.getElementById("pilotNotes")) document.getElementById("pilotNotes").value = formData.pilotNotes || "";
+      if (document.getElementById("approvedBy")) document.getElementById("approvedBy").value = formData.approvedBy || "";
+      formData.checkboxes.forEach((checked, i) => {
+        checkboxes[i].checked = checked;
+        checkboxes[i].dispatchEvent(new Event("change"));
+      });
+      updateScore();
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.removeItem("fratFormData");
+      location.reload();
+    });
+
+    document.querySelectorAll("input, select, textarea").forEach(el => {
+      el.addEventListener("input", saveForm);
+    });
+
+    ["departure", "destination", "otherAircraftInput"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", () => {
+          el.value = el.value.toUpperCase();
+          saveForm();
+        });
+      }
+    });
+
+    loadForm();
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const buttons = [document.getElementById("exportBtn"), document.getElementById("resetBtn")];
+      buttons.forEach(btn => btn.style.display = "none");
+
+      const notes = document.getElementById("pilotNotes")?.value || "";
+      const notesDiv = document.createElement("div");
+      notesDiv.style.whiteSpace = "pre-wrap";
+      notesDiv.style.fontSize = "13px";
+      notesDiv.style.padding = "8px";
+      notesDiv.style.border = "1px solid #ccc";
+      notesDiv.style.borderRadius = "4px";
+      notesDiv.textContent = notes;
+
+      const notesBox = document.getElementById("pilotNotes");
+      if (notesBox) {
+        notesBox.style.display = "none";
+        notesBox.parentNode.appendChild(notesDiv);
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "pt", format: "letter" });
+      doc.html(document.querySelector(".container"), {
+        callback: pdf => {
+          const now = new Date();
+          const timestamp = now.toISOString().replace(/[-:.TZ]/g, "");
+          let formDate = document.getElementById("flightDate").value;
+          if (!formDate) formDate = now.toISOString().split("T")[0];
+          let dep = document.getElementById("departure").value.toUpperCase() || "DEP";
+          let dest = document.getElementById("destination").value.toUpperCase() || "DEST";
+          pdf.save(`FRAT-Checklist-${dep}-${dest}-${formDate}-${timestamp}.pdf`);
+
+          if (notesBox) {
+            notesBox.style.display = "block";
+            notesDiv.remove();
+          }
+          buttons.forEach(btn => btn.style.display = "block");
+        },
+        margin: [30,30,30,30],
+        x: 40,
+        y: 1,
+        html2canvas: { scale: 0.48, windowWidth: 1000 }
+      });
+    });
+  </script>
+</body>
+</html>
